@@ -60,8 +60,19 @@ file_management() {
                 ;;
 
             6)
-                read -r -p "File to delete: " filename
-                rm -i -- "$filename"
+                read -r -p "File or folder to delete: " filename
+                if [[ -e "$filename" ]]; then
+                    read -r -p "Are you sure you want to delete '$filename'? (y/n): " confirm
+                    if [[ "$confirm" == "y" || "$confirm" == "Y" ]]; then
+                        rm -rf -- "$filename"
+                        echo "'$filename' deleted successfully!"
+                    else
+                        echo "Deletion cancelled."
+                    fi
+                else
+                    echo "Error: '$filename' does not exist!"
+                fi
+                sleep 2
                 ;;
 
             7)
